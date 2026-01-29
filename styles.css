@@ -1,15 +1,53 @@
-/*
-body{
+body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: flex-end;
 
-    background-color: #e8f3f7;
+    min-height: 100vh;
+    margin: 0;
+    overflow: auto;
+
+    background-image: url(images/doodle-hears-bg.jpg);
+    background-repeat: repeat-y;
+    background-position: bottom;
+    background-size: 1750px auto;
 }
 
-canvas{
-    max-width: 600px;
-
-    height: 85vh !important;
+.chart-background{
+    text-align: center;
+    background-color: white;
 }
-*?
+
+.chart {
+    display: grid;
+    grid-template-rows: auto auto;
+    margin: 0;
+
+}
+
+.chart-bars {
+    align-items: end;
+
+    padding: 20px 20px 0 20px;
+    border-bottom: 2px solid #333;
+}
+
+.bar {
+    width: 100%;
+    height: 100px;
+
+    background-color: red;
+}
+
+.chart-labels {
+    margin-left: 2px;
+    text-align: center;
+}
+
+.grid-columns{
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 30px;
+    padding: 10px 20px 0 20px;
+}

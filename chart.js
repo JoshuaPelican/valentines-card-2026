@@ -1,51 +1,26 @@
-/*
-const xValues = ["Me", "Your Family", "God"]
-const yValues = [10, 25, 100]
-const barColor ="#aa0c10";
-const barColors = [barColor, barColor, barColor]
- 
+const bars = document.getElementsByClassName("bar");
 
-let chart = new Chart("chart", {
-    type: "bar",
-    data: {
-        labels: xValues,
-        datasets: [{
-            backgroundColor: barColors,
-            data: yValues
-        }]
-    },
-    options: {
-        plugins: {
-            legend: {
-                display: false
-            }
-        },
-        scales: {
-            x: {
-                border: {
-                    color: "black",
-                    width: 1
-                },
-                grid: {
-                    display: false
-                }
-            },
-            y: {
-                display: false
-            }
-        },
-        events: []
-    }
-});
+let height;
+let growAmount;
 
+window.onload = function() {
+    const scrollHeight = document.body.scrollHeight;
+    window.scrollTo(0, scrollHeight);
 
+    bars[0].style.height = "10px";
+    bars[1].style.height = "25px";
+    bars[2].style.height = "100px"
 
-function update() {
-    yValues[2] ++;
-    chart.update();
+    growAmount = 0.001;
+    height = bars[2].offsetHeight;
 
     requestAnimationFrame(update);
 }
 
-requestAnimationFrame(update);
-*/
+function update(){
+    height = height + growAmount;
+    growAmount = Math.min(growAmount * 1.00225, 30);
+    bars[2].style.height = Math.round(height) + "px";
+    console.log(height);
+    requestAnimationFrame(update);
+}
